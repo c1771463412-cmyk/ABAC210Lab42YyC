@@ -57,6 +57,7 @@ void displayUrgentQueue(const vector<RepairOrder>&,
 void processUrgentRepair(vector<RepairOrder>&, const unordered_map<int, int>&,
                          priority_queue<UrgentRepair, vector<UrgentRepair>,
                                         CompareUrgentRepair>&);
+bool getValidInput(int&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -87,9 +88,13 @@ int main() {
         cout << "9. Exit\n";
         cout << "Enter your choice: ";
 
-        if (!(cin >> choice)) {
-            cout << "Invalid input." << endl;
-            return 1;
+        if (!getValidInput(choice)) {
+            if (!cin) {
+                cout << "\nThank you for using the program." << endl;
+                return 0;
+            }
+
+            continue;
         }
 
         switch (choice) {
@@ -216,8 +221,7 @@ void searchOrder(const vector<RepairOrder>& orders,
     int id;
 
     cout << "Enter repair order ID: ";
-    if (!(cin >> id)) {
-        cout << "Invalid input." << endl;
+    if (!getValidInput(id)) {
         return;
     }
 
@@ -251,8 +255,7 @@ void addRegularRepair(const vector<RepairOrder>& orders,
     int id;
 
     cout << "Enter repair order ID: ";
-    if (!(cin >> id)) {
-        cout << "Invalid input." << endl;
+    if (!getValidInput(id)) {
         return;
     }
 
@@ -388,8 +391,7 @@ void addUrgentRepair(const vector<RepairOrder>& orders,
     int id;
 
     cout << "Enter repair order ID: ";
-    if (!(cin >> id)) {
-        cout << "Invalid input." << endl;
+    if (!getValidInput(id)) {
         return;
     }
 
@@ -521,4 +523,35 @@ void processUrgentRepair(vector<RepairOrder>& orders,
     cout << "Status: Completed" << endl;
 
     cout << "\nRemaining urgent repair orders: " << urgentQueue.size() << endl;
+}
+
+// getValidInput() validates integer input from the user
+// arguments: reference to an integer
+// returns: true if the input is valid, false otherwise
+bool getValidInput(int& value) {
+    int number;
+    string extra;
+
+    if (!(cin >> number)) {
+        if (cin.eof() || cin.bad()) {
+            return false;
+        }
+
+        cin.clear();
+        getline(cin, extra);
+
+        cout << "Invalid input." << endl;
+        return false;
+    }
+
+    getline(cin, extra);
+
+    if (!extra.empty()) {
+        cout << "Invalid input." << endl;
+        return false;
+    }
+
+    value = number;
+
+    return true;
 }
