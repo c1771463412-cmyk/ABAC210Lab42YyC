@@ -108,6 +108,9 @@ int main() {
                 break;
 
             case 6:
+                addUrgentRepair(orders, orderMap, urgentQueue, urgentSequence);
+                break;
+
             case 7:
             case 8:
                 cout << "coming soon" << endl;
@@ -390,5 +393,40 @@ void addUrgentRepair(const vector<RepairOrder>& orders,
 
     const RepairOrder& order = orders[it->second];
 
-    if
+    // Check if the repair order has already been completed
+    if (order.getCompleted()) {
+        cout << "Repair order already completed." << endl;
+        return;
+    }
+
+    // Check if the repair order is regular
+    if (order.getPriority() <= MAX_REGULAR_PRIORITY) {
+        cout << "This is a regular repair order." << endl;
+        return;
+    }
+
+    // Check if the repair order is already in the priority queue
+    priority_queue<UrgentRepair, vector<UrgentRepair>,
+                   CompareUrgentRepair> temp = urgentQueue;
+
+    while (!temp.empty()) {
+        if (temp.top().id == id) {
+            cout << "Repair order is already in the priority queue." << endl;
+            return;
+        }
+        temp.pop();
+    }
+
+    // Add the repair order to the urgent repair queue
+    UrgentRepair repair;
+    repair.id = id;
+    repair.priority = order.getPriority();
+    repair.sequence = urgentSequence;
+
+    urgentQueue.push(repair);
+    urgentSequence++;
+
+    cout << "Repair order " << id
+         << " added to the urgent repair queue." << endl;
 }
+
