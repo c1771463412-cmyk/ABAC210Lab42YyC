@@ -116,6 +116,9 @@ int main() {
                 break;
 
             case 7:
+                displayUrgentQueue(orders, orderMap, urgentQueue);
+                break;
+
             case 8:
                 cout << "coming soon" << endl;
                 break;
@@ -464,6 +467,22 @@ void displayUrgentQueue(const vector<RepairOrder>& orders,
                    COST_WIDTH + PRIORITY_WIDTH, '-') << endl;
 
     while (!temp.empty()) {
-        
+        int id = temp.top().id;
+
+        const RepairOrder& order = orders[orderMap.at(id)];
+
+        cout << left
+             << setw(ID_WIDTH) << order.getId()
+             << setw(VEHICLE_WIDTH) << order.getVehicle()
+             << setw(SERVICE_WIDTH) << order.getService()
+             << setw(COST_WIDTH) << fixed << setprecision(2)
+             << order.getCost()
+             << setw(PRIORITY_WIDTH) << order.getPriority()
+             << endl;
+
+        temp.pop();
     }
+
+    cout << "\nTotal urgent repair orders: "
+         << urgentQueue.size() << endl;
 }
