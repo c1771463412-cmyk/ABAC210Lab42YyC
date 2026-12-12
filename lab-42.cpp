@@ -122,7 +122,7 @@ int main() {
                 break;
 
             case 8:
-                cout << "coming soon" << endl;
+                processUrgentRepair(orders, orderMap, urgentQueue);
                 break;
 
             case 9:
@@ -520,5 +520,5 @@ void processUrgentRepair(vector<RepairOrder>& orders,
     cout << "Priority: " << order.getPriority() << endl;
     cout << "Status: Completed" << endl;
 
-    cout << "\nRemaining 
+    cout << "\nRemaining urgent repair orders: " << urgentQueue.size() << endl;
 }
