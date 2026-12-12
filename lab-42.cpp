@@ -51,6 +51,10 @@ void processRegularRepair(vector<RepairOrder>&,
 void addUrgentRepair(const vector<RepairOrder>&, const unordered_map<int, int>&,
                      priority_queue<UrgentRepair, vector<UrgentRepair>,
                                     CompareUrgentRepair>&, int&);
+void displayUrgentQueue(const vector<RepairOrder>&, 
+                        const unordered_map<int, int>&,
+                        const priority_queue<UrgentRepair, vector<UrgentRepair>, 
+                                             CompareUrgentRepair>&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -430,3 +434,36 @@ void addUrgentRepair(const vector<RepairOrder>& orders,
          << " added to the urgent repair queue." << endl;
 }
 
+// displayUrgentQueue() displays all urgent repair orders by priority
+// arguments: constant references to a vector, a hash table, and a priority 
+//            queue
+// returns: nothing
+void displayUrgentQueue(const vector<RepairOrder>& orders,
+                        const unordered_map<int, int>& orderMap,
+                        const priority_queue<UrgentRepair, vector<UrgentRepair>,
+                                             CompareUrgentRepair>& urgentQueue)
+{
+    if (urgentQueue.empty()) {
+        cout << "The urgent repair queue is empty." << endl;
+        return;
+    }
+
+    priority_queue<UrgentRepair, vector<UrgentRepair>,
+                   CompareUrgentRepair> temp = urgentQueue;
+
+    cout << "\nUrgent Repair Queue (Highest Priority First)\n\n";
+
+    cout << left
+         << setw(ID_WIDTH) << "ID"
+         << setw(VEHICLE_WIDTH) << "Vehicle"
+         << setw(SERVICE_WIDTH) << "Service"
+         << setw(COST_WIDTH) << "Cost ($)"
+         << setw(PRIORITY_WIDTH) << "Priority" << endl;
+
+    cout << string(ID_WIDTH + VEHICLE_WIDTH + SERVICE_WIDTH +
+                   COST_WIDTH + PRIORITY_WIDTH, '-') << endl;
+
+    while (!temp.empty()) {
+        
+    }
+}
