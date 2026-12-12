@@ -17,6 +17,24 @@ const int PRIORITY_WIDTH = 12;
 const int STATUS_WIDTH = 12;
 const int MAX_REGULAR_PRIORITY = 3;
 
+// Stores information needed by the priority queue
+struct UrgentRepair {
+    int id;
+    int priority;
+    int sequence;
+};
+
+// Compares urgent repair orders by priority and arrival sequence
+struct CompareUrgentRepair {
+    bool operator()(const UrgentRepair& a, const UrgentRepair& b) const {
+        if (a.priority == b.priority) {
+            return a.sequence > b.sequence;
+        }
+
+        return a.priority < b.priority;
+    }
+};
+
 // Function prototypes
 void loadOrders(vector<RepairOrder>&);
 void displayOrders(const vector<RepairOrder>&);
@@ -35,12 +53,31 @@ int main() {
     vector<RepairOrder> orders;
     unordered_map<int, int> orderMap;
     queue<int> regularQueue;
+    priority_queue<UrgentRepair, vector<UrgentRepair>, 
+                   CompareUrgentRepair> urgentQueue;
+    int urgentSequence = 0;
 
     loadOrders(orders);
     buildHashTable(orders, orderMap);
 
     cout << orders.size() << " repair orders loaded." << endl;
     cout << orderMap.size() << " hash table entries created." << endl;
+
+    // Priority queue test
+    urgentQueue.push(UrgentRepair{1001,4,0});
+    urgentQueue.push(UrgentRepair{1016, 5, 1});
+    urgentQueue.push(UrgentRepair{1007, 5, 2});
+    urgentQueue.push(UrgentRepair{1005, 4, 3});
+
+    cout << "\nPriority Queue Test\n";
+    while (!urgentQueue.empty()) {
+        cout << "ID: " << urgentQueue.top().id
+             << " | Priority: " << urgentQueue.top().priority
+             << " | Sequence: " << urgentQueue.top().sequence
+             << endl;
+
+        urgentQueue.pop();
+    }
 
     int choice = 0;
 
