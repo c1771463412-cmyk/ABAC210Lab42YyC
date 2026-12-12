@@ -48,6 +48,9 @@ void displayRegularQueue(const vector<RepairOrder>&,
 void processRegularRepair(vector<RepairOrder>&,
                           const unordered_map<int, int>&,
                           queue<int>&);
+void addUrgentRepair(const vector<RepairOrder>&, const unordered_map<int, int>&,
+                     priority_queue<UrgentRepair, vector<UrgentRepair>,
+                                    CompareUrgentRepair>&, int&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -62,22 +65,6 @@ int main() {
 
     cout << orders.size() << " repair orders loaded." << endl;
     cout << orderMap.size() << " hash table entries created." << endl;
-
-    // Priority queue test
-    urgentQueue.push(UrgentRepair{1001,4,0});
-    urgentQueue.push(UrgentRepair{1016, 5, 1});
-    urgentQueue.push(UrgentRepair{1007, 5, 2});
-    urgentQueue.push(UrgentRepair{1005, 4, 3});
-
-    cout << "\nPriority Queue Test\n";
-    while (!urgentQueue.empty()) {
-        cout << "ID: " << urgentQueue.top().id
-             << " | Priority: " << urgentQueue.top().priority
-             << " | Sequence: " << urgentQueue.top().sequence
-             << endl;
-
-        urgentQueue.pop();
-    }
 
     int choice = 0;
 
@@ -243,7 +230,8 @@ void searchOrder(const vector<RepairOrder>& orders,
 }
 
 // addRegularRepair() adds a regular repair order to the queue
-// arguments: constant references to a vector and a hash table, reference to a queue
+// arguments: constant references to a vector and a hash table, reference 
+//            to a queue
 // returns: nothing
 void addRegularRepair(const vector<RepairOrder>& orders,
                       const unordered_map<int, int>& orderMap,
@@ -343,7 +331,8 @@ void displayRegularQueue(const vector<RepairOrder>& orders,
 }
 
 // processRegularRepair() processes the next regular repair order
-// arguments: reference to a vector, constant reference to a hash table, and reference to a queue
+// arguments: reference to a vector, constant reference to a hash table, 
+//            and reference to a queue
 // returns: nothing
 void processRegularRepair(vector<RepairOrder>& orders,
                           const unordered_map<int, int>& orderMap,
@@ -373,4 +362,33 @@ void processRegularRepair(vector<RepairOrder>& orders,
 
     cout << "\nRemaining regular repair orders: "
          << regularQueue.size() << endl;
+}
+
+// addUrgentRepair() adds an urgent repair order to the priority queue
+// arguments: constant references to a vector and a hash table, 
+//            references to a priority queue and a sequence counter
+// returns: nothing
+void addUrgentRepair(const vector<RepairOrder>& orders,
+                     const unordered_map<int, int>& orderMap,
+                     priority_queue<UrgentRepair, vector<UrgentRepair>,
+                                    CompareUrgentRepair>& urgentQueue,
+                     int& urgentSequence) {
+    int id;
+
+    cout << "Enter repair order ID: ";
+    if (!(cin >> id)) {
+        cout << "Invalid input." << endl;
+        return;
+    }
+
+    auto it = orderMap.find(id);
+
+    if (it == orderMap.end()) {
+        cout << "Repair order not found." << endl;
+        return;
+    }
+
+    const RepairOrder& order = orders[it->second];
+
+    if
 }
