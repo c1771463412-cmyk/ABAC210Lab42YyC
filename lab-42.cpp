@@ -45,8 +45,7 @@ void addRegularRepair(const vector<RepairOrder>&,
 void displayRegularQueue(const vector<RepairOrder>&,
                          const unordered_map<int, int>&,
                          const queue<int>&);
-void processRegularRepair(vector<RepairOrder>&,
-                          const unordered_map<int, int>&,
+void processRegularRepair(vector<RepairOrder>&, const unordered_map<int, int>&,
                           queue<int>&);
 void addUrgentRepair(const vector<RepairOrder>&, const unordered_map<int, int>&,
                      priority_queue<UrgentRepair, vector<UrgentRepair>,
@@ -55,6 +54,9 @@ void displayUrgentQueue(const vector<RepairOrder>&,
                         const unordered_map<int, int>&,
                         const priority_queue<UrgentRepair, vector<UrgentRepair>, 
                                              CompareUrgentRepair>&);
+void processUrgentRepair(vector<RepairOrder>&, const unordered_map<int, int>&,
+                         priority_queue<UrgentRepair, vector<UrgentRepair>,
+                                        CompareUrgentRepair>&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -485,4 +487,38 @@ void displayUrgentQueue(const vector<RepairOrder>& orders,
 
     cout << "\nTotal urgent repair orders: "
          << urgentQueue.size() << endl;
+}
+
+// processUrgentRepair() processes the highest priority repair order
+// arguments: reference to a vector, constant reference to a hash table, 
+//            and reference to a priority queue
+// returns: nothing
+void processUrgentRepair(vector<RepairOrder>& orders,
+                         const unordered_map<int, int>& orderMap,
+                         priority_queue<UrgentRepair, vector<UrgentRepair>,
+                                        CompareUrgentRepair>& urgentQueue) {
+    if (urgentQueue.empty()) {
+        cout << "The urgent repair queue is empty." << endl;
+        return;
+    }
+
+    int id = urgentQueue.top().id;
+
+    RepairOrder& order = orders[orderMap.at(id)];
+
+    // Update the repair order status
+    order.setCompleted(true);
+
+    // Remove the completed repair order from the priority queue
+    urgentQueue.pop();
+
+    cout << "\nUrgent Repair Order Completed\n";
+    cout << "ID: " << order.getId() << endl;
+    cout << "Vehicle: " << order.getVehicle() << endl;
+    cout << "Service: " << order.getService() << endl;
+    cout << "Cost: $" << fixed << setprecision(2) << order.getCost() << endl;
+    cout << "Priority: " << order.getPriority() << endl;
+    cout << "Status: Completed" << endl;
+
+    cout << "\nRemaining 
 }
